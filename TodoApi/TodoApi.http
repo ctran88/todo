@@ -1,0 +1,80 @@
+# Smoke tests — paths and bodies match ListsController.
+# @host matches Properties/launchSettings.json profile "http" (port 5189).
+# Paged GET responses: { "data": [...], "totalCount": number }.
+# Numeric ids below are placeholders. On an empty DB, create a list/items first
+# (or seed data) before GET/PATCH/DELETE/reorder calls that use id 1.
+
+@host = http://localhost:5189
+
+### List todo lists (offset pagination; offset defaults 0, limit defaults 10)
+GET {{host}}/api/lists
+
+GET {{host}}/api/lists?offset=10&limit=10
+
+### List items in a list (offset defaults 0, limit defaults 25)
+GET {{host}}/api/lists/1/items
+
+GET {{host}}/api/lists/1/items?offset=25&limit=25
+
+### Get one list by id (returns id + name only)
+GET {{host}}/api/lists/1
+
+### Create a list
+POST {{host}}/api/lists
+Content-Type: application/json
+
+{
+  "name": "Groceries"
+}
+
+### Rename a list (204 No Content)
+PATCH {{host}}/api/lists/1
+Content-Type: application/json
+
+{
+  "name": "Groceries (week)"
+}
+
+### Reorder items — orderedItemIds must include every item id in that list exactly once (GET .../items for current ids)
+PUT {{host}}/api/lists/1/items/order
+Content-Type: application/json
+
+{
+  "orderedItemIds": [1, 2]
+}
+
+### Create an item
+POST {{host}}/api/lists/1/items
+Content-Type: application/json
+
+{
+  "title": "Milk"
+}
+
+### Update item (title and isComplete)
+PATCH {{host}}/api/lists/1/items/1
+Content-Type: application/json
+
+{
+  "title": "Oat milk",
+  "isComplete": true
+}
+
+### Update item — partial body (at least one of title / isComplete required)
+PATCH {{host}}/api/lists/1/items/1
+Content-Type: application/json
+
+{
+  "isComplete": false
+}
+
+### Delete item (204 No Content)
+DELETE {{host}}/api/lists/1/items/1
+
+### Delete list (204 No Content)
+DELETE {{host}}/api/lists/1
+
+### Smoke: not found (expect 404)
+GET {{host}}/api/lists/999999
+
+GET {{host}}/api/lists/999999/items
