@@ -1,0 +1,630 @@
+:root {
+  --text: #52525b;
+  --text-strong: #18181b;
+  --text-muted: #a1a1aa;
+  /* Page vs panels: light layers for spatial separation */
+  --bg: #f1f2f5;
+  --surface: #ffffff;
+  --surface-muted: #f6f7f9;
+  --surface-hover: #fafbfc;
+  --line: #e1e4ea;
+  --line-soft: #eceef2;
+  --line-faint: #f0f2f6;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.08);
+  --warn-bg: #fffbeb;
+  --warn-text: #92400e;
+  --error-bg: #fef2f2;
+  --error-text: #991b1b;
+  --focus: rgba(59, 130, 246, 0.35);
+
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+#app {
+  min-height: 100svh;
+  background: var(--bg);
+}
+
+.app-shell {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.75rem 4rem;
+}
+
+.top {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.title {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--text-strong);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 44rem;
+}
+
+.banner {
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+  border-bottom: none;
+}
+
+.banner--error {
+  color: var(--error-text);
+  background: var(--error-bg);
+  padding: 0.5rem 0.65rem;
+  border: none;
+  border-radius: 4px;
+}
+
+.banner--warn {
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  padding: 0.5rem 0.65rem;
+  border: none;
+  border-radius: 4px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(13.5rem, 17rem) 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  padding: 1rem 1.1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+
+@media (max-width: 720px) {
+  .sidebar {
+    margin-bottom: 0.25rem;
+  }
+}
+
+.new-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.7rem;
+  background: var(--surface-muted);
+  border: 1px solid var(--line-faint);
+  border-radius: 8px;
+}
+
+.new-list .input {
+  background: var(--surface);
+  border-bottom-color: var(--line);
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+  margin: 0 -0.35rem;
+  border-radius: 4px 4px 0 0;
+}
+
+.list-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0 0;
+  border-top: 1px solid var(--line-faint);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.list-nav__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0.2rem 0.35rem;
+  border-radius: 6px;
+  transition: background 0.12s ease;
+}
+
+.list-nav__row:hover {
+  background: var(--surface-hover);
+}
+
+.list-nav__row--active {
+  background: var(--surface-muted);
+  box-shadow: inset 0 0 0 1px var(--line-faint);
+}
+
+.list-nav__btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  padding: 0.35rem 0.25rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: color 0.12s ease;
+  white-space: normal;
+}
+
+.list-nav__label {
+  display: block;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+.list-nav__btn:hover {
+  color: var(--text-strong);
+}
+
+.list-nav__btn--active {
+  color: var(--text-strong);
+  font-weight: 500;
+}
+
+.remove-btn {
+  flex: 0 0 auto;
+  width: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  margin-top: 0.2rem;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font: inherit;
+  line-height: 1;
+  transition:
+    background 0.12s ease,
+    color 0.12s ease;
+}
+
+.remove-btn:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.remove-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.remove-btn__x {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  transform: translateY(-0.05em);
+}
+
+.main {
+  --main-inline: 0.5rem;
+  min-width: 0;
+  padding: 1.15rem 1.25rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04);
+}
+
+.main__head {
+  margin-bottom: 1.1rem;
+  padding: 0 var(--main-inline) 1rem;
+  border-bottom: 1px solid var(--line-faint);
+}
+
+.main__head .input--title {
+  background: transparent;
+}
+
+.main__head .input--list-title {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  resize: none;
+  overflow-x: hidden;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  box-sizing: border-box;
+  /* height driven by JS (resizeListTitleTextarea) */
+}
+
+.main__head .input--list-title:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+  box-shadow: 0 1px 0 0 var(--accent);
+}
+
+.new-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: flex-end;
+  margin-bottom: 0.65rem;
+  /* Same horizontal inset as .main__head and .items so the column lines up */
+  padding: 0.55rem var(--main-inline);
+  background: var(--surface-muted);
+  border: 1px solid var(--line-faint);
+  border-radius: 8px;
+}
+
+.new-item .input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  background: var(--surface);
+  border-bottom-color: var(--line);
+  margin: 0;
+  border-radius: 4px 4px 0 0;
+  /* Match .item-row .input--grow / .new-list .input so text and placeholder align */
+  padding: 0.4rem 0.35rem;
+}
+
+.input {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 0.4rem 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--text-strong);
+  background: transparent;
+  min-width: 0;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+  box-shadow: 0 1px 0 0 var(--accent);
+}
+
+.input--title {
+  width: 100%;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.input--title.input--list-title {
+  letter-spacing: -0.02em;
+}
+
+.input--grow {
+  flex: 1 1 12rem;
+}
+
+.item-row .input--item-edit {
+  flex: 1 1 14rem;
+  align-self: stretch;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  background: var(--surface);
+  padding: 0 0.45rem 0.35rem;
+  margin: 0;
+  border-radius: 6px;
+  border: 1px solid var(--line-soft);
+  box-shadow: none;
+  line-height: inherit;
+  font-size: inherit;
+  font-family: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-x: hidden;
+  resize: none;
+  /* height / max-height / overflow-y set in JS (resizeItemTitleEditor) */
+}
+
+.item-row .input--item-edit:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--focus);
+}
+
+.btn {
+  border: none;
+  border-radius: 0;
+  padding: 0.35rem 0;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+  background: none;
+  cursor: pointer;
+  align-self: center;
+  transition: opacity 0.12s ease;
+}
+
+.btn:hover {
+  opacity: 0.85;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.items-pager {
+  margin-top: 0.75rem;
+}
+
+.list-nav-pager {
+  margin-top: 0.65rem;
+}
+
+.items-empty-hint {
+  margin: 0.85rem 0 0;
+  padding: 1rem 1rem 1.05rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  text-align: left;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  background: var(--surface-muted);
+}
+
+.items-empty-hint strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem var(--main-inline);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-muted);
+  border: 1px solid var(--line-faint);
+  border-radius: 8px;
+}
+
+.item-title-view {
+  flex: 1 1 14rem;
+  min-width: 0;
+  margin: 0;
+  /* No top padding so the first line lines up with the checkbox row */
+  padding: 0 0.45rem 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--text-strong);
+  text-align: left;
+  cursor: default;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: background 0.12s ease;
+}
+
+.item-title-view:hover {
+  background: var(--surface-hover);
+}
+
+.item-title-view:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.item-title-view--complete {
+  color: var(--text-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.item-row {
+  --item-col-grip: 1.375rem;
+  --item-col-check: 1.5rem;
+  --item-col-remove: 1.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line-faint);
+  transition: background 0.12s ease;
+}
+
+.item-row > .remove-btn.remove-btn--item {
+  flex: 0 0 var(--item-col-remove);
+  width: var(--item-col-remove);
+  min-height: 1lh;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-row:last-child {
+  border-bottom: none;
+}
+
+.item-row--dragging {
+  opacity: 0.45;
+}
+
+.item-drop-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  margin: 0 calc(-1 * var(--main-inline, 0.5rem));
+  background: var(--accent);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.item-drop-line--before {
+  top: -2px;
+}
+
+.item-drop-line--after {
+  bottom: -2px;
+}
+
+.item-row > .drag-handle {
+  flex: 0 0 var(--item-col-grip);
+  width: var(--item-col-grip);
+  align-self: start;
+  box-sizing: border-box;
+  min-height: 1lh;
+  padding: 0.2rem 0.25rem;
+  border-radius: 4px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  color: var(--text-muted);
+  opacity: 0.55;
+  background:
+    linear-gradient(currentColor, currentColor) center 24% / 78% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center 50% / 78% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center 76% / 78% 2px no-repeat;
+}
+
+.item-row > .drag-handle:hover,
+.item-row > .drag-handle:focus-visible {
+  opacity: 1;
+  color: var(--text);
+}
+
+.item-row > .drag-handle:active {
+  cursor: grabbing;
+}
+
+.item-row > .drag-handle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.item-row > .check {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--item-col-check);
+  width: var(--item-col-check);
+  min-height: 1lh;
+  flex-shrink: 0;
+  align-self: start;
+  cursor: pointer;
+}
+
+.check input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.check__ui {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  transition:
+    border-color 0.12s ease,
+    background 0.12s ease;
+}
+
+.check input:focus-visible + .check__ui {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.check input:checked + .check__ui {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.check input:checked + .check__ui::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  width: 0.22rem;
+  height: 0.48rem;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.empty-main {
+  padding: 1.5rem 1.1rem;
+  text-align: left;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  background: var(--surface-muted);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
